@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create New Post</title>
+  </head>
+  <body>
+    <h1>Create New Post</h1>
+    <form method="POST" action="/posts/new">
+      <input type="text" placeholder="Enter UserName Here" name="username" />
+      <br /><br />
+      <textarea
+        type="text"
+        placeholder="Enter Your Content Here"
+        name="content"
+        rows="10"
+        cols="30"
+      ></textarea>
+      <br /><br />
+      <button>Submit Post</button>
+    </form>
+  </body>
+</html>

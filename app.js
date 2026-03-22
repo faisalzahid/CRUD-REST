@@ -23,6 +23,19 @@ let posts = [
   { id: uuidv4(), username: "Azlan", content: "Post Created by Azlan" },
 ];
 
+app.get("/posts/new", (req, res) => {
+  res.render("new.ejs");
+});
+
+app.post("/posts/new", (req, res) => {
+  let { username, content } = req.body;
+  let id = uuidv4();
+  posts.push({ id, username, content });
+  res.redirect("/posts");
+
+  //   posts.push(newid, content);
+});
+
 app.get("/posts", (req, res) => {
   res.render("home.ejs", { posts });
 });

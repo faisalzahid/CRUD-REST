@@ -12,8 +12,11 @@
         <h1>@<%= post.username %></h1>
         <h2><%= post.content%></h2>
         <br>
+        <a href="url">Update</a>
         <hr>
     <%} %>
-
+    <form method = "GET" action="/posts/new">
+    <button> Add New Post </button>
+    </form>
 </body>
 </html>

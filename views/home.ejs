@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Posts Home Page</title>
+  </head>
+  <body>
+    <ha> All Posts Page </ha>
+    <% for (post of posts){ %>
+        <p>id: <%= post.id %></p>
+        <h1>@<%= post.username %></h1>
+        <h2><%= post.content%></h2>
+        <br>
+        <hr>
+    <%} %>
+
+</body>
+</html>

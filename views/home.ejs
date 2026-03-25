@@ -6,13 +6,13 @@
     <title>Posts Home Page</title>
   </head>
   <body>
-    <ha> All Posts Page </ha>
+    <h1> All Posts Page </h1>
     <% for (post of posts){ %>
         <p>id: <%= post.id %></p>
         <h1>@<%= post.username %></h1>
         <h2><%= post.content%></h2>
         <br>
-        <a href="url">Update</a>
+        <a href="/posts/<%=post.id%>">Update</a>
         <hr>
     <%} %>
     <form method = "GET" action="/posts/new">

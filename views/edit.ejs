@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Post</title>
+  </head>
+  <body>
+    <h1>Edit Post Page</h1>
+
+    <p>id: <%= editPost.id %></p>
+    <h1>username: @<%= editPost.username %></h1>
+    <form method="POST" action="/posts/edit/<%=editPost.id%>">
+      <textarea type="text" name="content" rows="10" cols="30">
+<%= editPost.content%></textarea
+      >
+      <br /><br />
+      <button>Submit Post</button>
+    </form>
+  </body>
+</html>

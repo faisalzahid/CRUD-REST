@@ -39,3 +39,20 @@ app.post("/posts/new", (req, res) => {
 app.get("/posts", (req, res) => {
   res.render("home.ejs", { posts });
 });
+
+//Edit Post
+app.get("/posts/:id", (req, res) => {
+  let { id } = req.params;
+  let editPost = posts.find((p) => p.id === id);
+  res.render("edit.ejs", { editPost });
+});
+
+app.post("/posts/edit/:id", (req, res) => {
+  let { id } = req.params;
+  let { content } = req.body;
+  let post = posts.find((p) => id === p.id);
+  if (post) {
+    post.content = content;
+  }
+  res.redirect("/posts");
+});

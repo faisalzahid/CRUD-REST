@@ -6,17 +6,31 @@
     <title>Posts Home Page</title>
   </head>
   <body>
-    <h1> All Posts Page </h1>
-    <% for (post of posts){ %>
-        <p>id: <%= post.id %></p>
-        <h1>@<%= post.username %></h1>
-        <h2><%= post.content%></h2>
-        <br>
-        <a href="/posts/<%=post.id%>">Update</a>
-        <hr>
-    <%} %>
-    <form method = "GET" action="/posts/new">
-    <button> Add New Post </button>
+    <h1>All Posts Page</h1>
+
+    <% for(let post of posts){ %>
+      <p><strong>ID:</strong> <%= post.id %></p>
+      <h2>@<%= post.username %></h2>
+      <p><%= post.content %></p>
+      
+
+<form method="GET" action="/posts/<%= post.id %>/edit" style="display:inline;">
+  <button type="submit">Edit</button>
+</form>
+
+      <form
+        method="POST"
+        action="/posts/<%= post.id %>?_method=DELETE"
+        style="display: inline;"
+      >
+        <button type="submit">Delete</button>
+      </form>
+
+      <hr />
+    <% } %>
+
+    <form method="GET" action="/posts/new">
+      <button type="submit">Add New Post</button>
     </form>
-</body>
+  </body>
 </html>

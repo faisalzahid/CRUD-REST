@@ -9,13 +9,17 @@
     <h1>Edit Post Page</h1>
 
     <p>id: <%= editPost.id %></p>
-    <h1>username: @<%= editPost.username %></h1>
-    <form method="POST" action="/posts/edit/<%=editPost.id%>">
-      <textarea type="text" name="content" rows="10" cols="30">
-<%= editPost.content%></textarea
+    <h2>username: @<%= editPost.username %></h2>
+
+    <form method="POST" action="/posts/<%= editPost.id %>?_method=PATCH">
+      <textarea name="content" rows="10" cols="30">
+<%= editPost.content %></textarea
       >
       <br /><br />
-      <button>Submit Post</button>
+      <button type="submit">Update Post</button>
     </form>
+
+    <br />
+    <a href="/posts">Back to Home</a>
   </body>
 </html>
